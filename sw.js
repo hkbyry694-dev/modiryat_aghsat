@@ -1,4 +1,4 @@
-const V="mq-v3";
+const V="mq-v5";
 const CORE=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./icon-180.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(async c=>{if(!(await c.match("./index.html")))await c.addAll(CORE.map(u=>new Request(u,{cache:"reload"})))}).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -14,3 +14,4 @@ self.addEventListener("fetch",e=>{
 });
 
 self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(clients.matchAll({type:"window"}).then(c=>c.length?c[0].focus():clients.openWindow("./index.html")))});
+self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch(_){d={body:e.data?e.data.text():""}}e.waitUntil(self.registration.showNotification(d.title||"مدیریت قسط",{body:d.body||"",icon:"icon-192.png",badge:"icon-192.png",dir:"rtl",lang:"fa",tag:d.tag}))});
