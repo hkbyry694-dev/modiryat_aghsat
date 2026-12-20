@@ -1,4 +1,4 @@
-const V="mq-v2";
+const V="mq-v3";
 const CORE=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./icon-180.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(async c=>{if(!(await c.match("./index.html")))await c.addAll(CORE.map(u=>new Request(u,{cache:"reload"})))}).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
